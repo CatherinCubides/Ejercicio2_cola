@@ -1,0 +1,260 @@
+package gestioncolasinvertirorden;
+
+/**
+ *
+ * @author catherin_cubides
+ */
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+import java.util.Stack;
+
+public class GestionColasInvertirOrden {
+    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Queue<Integer> colaA = new LinkedList<>();
+        Queue<Integer> colaB = new LinkedList<>();
+        
+        int opcion;
+        
+        do {
+            System.out.println("\n=== MENU PRINCIPAL ===");
+            System.out.println("1. Ingresar cantidad de numeros");
+            System.out.println("2. Mostrar numeros ingresados");
+            System.out.println("3. Mover de Cola A a Cola B (INVIRTIENDO orden)");
+            System.out.println("4. Mostrar estado de las colas");
+            System.out.println("5. Salir");
+            System.out.print("Seleccione una opción: ");
+            
+            opcion = scanner.nextInt();
+            
+            switch (opcion) {
+                case 1:
+                    ingresarNumeros(scanner, colaA);
+                    break;
+                case 2:
+                    mostrarNumeros(colaA);
+                    break;
+                case 3:
+                    moverColaAInvirtiendoOrden(colaA, colaB);
+                    break;
+                case 4:
+                    mostrarEstadoColas(colaA, colaB);
+                    break;
+                case 5:
+                    System.out.println("¡Hasta luego!");
+                    break;
+                default:
+                    System.out.println("Opción no válida. Intente nuevamente.");
+            }
+            
+        } while (opcion != 5);
+        
+        scanner.close();
+    }
+    
+    // Método para ingresar números a la Cola A
+    public static void ingresarNumeros(Scanner scanner, Queue<Integer> colaA) {
+        System.out.print("\n¿Cuantos numeros desea ingresar? ");
+        int cantidad = scanner.nextInt();
+        
+        colaA.clear(); // Limpiar la cola antes de ingresar nuevos números
+        
+        System.out.println("Ingrese los " + cantidad + " numeros:");
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print("Número " + (i + 1) + ": ");
+            int numero = scanner.nextInt();
+            colaA.add(numero);
+        }
+        
+        System.out.println("✓ " + cantidad + " numeros ingresados correctamente a la Cola A.");
+    }
+    
+    // Método para mostrar los números ingresados en formato de pila
+    public static void mostrarNumeros(Queue<Integer> colaA) {
+        if (colaA.isEmpty()) {
+            System.out.println("\n La Cola A esta vacia. Ingrese numeros primero.");
+            return;
+        }
+        
+        System.out.println("\n=== NUMEROS INGRESADOS EN COLA A ===");
+        System.out.println("Representación como COLA (orden de salida):");
+        
+        // Mostrar como cola
+        System.out.print("Frente → ");
+        for (Integer num : colaA) {
+            System.out.print(num + " ");
+        }
+        System.out.println("← Final");
+        
+        // Mostrar algoritmo en formato de PILA para invertir orden
+        System.out.println("\n=== ALGORITMO DE INVERSION EN FORMATO DE PILA ===");
+        System.out.println("Proceso para invertir orden al mover de Cola A a Cola B:");
+        
+        // Crear copias temporales para simular el proceso
+        Queue<Integer> copiaColaA = new LinkedList<>(colaA);
+        Stack<Integer> pilaInversion = new Stack<>();
+        
+        System.out.println("\nPASO 1: Estado inicial");
+        System.out.println("Cola A: " + copiaColaA);
+        System.out.println("Pila de inversion: []");
+        System.out.println("Cola B: []");
+        
+        // PASO 2: Mover de Cola A a Pila (esto invierte el orden)
+        int paso = 2;
+        System.out.println("\n--- FASE 1: Cola A → Pila (Inversión) ---");
+        while (!copiaColaA.isEmpty()) {
+            int elemento = copiaColaA.poll();
+            pilaInversion.push(elemento);
+            
+            System.out.println("\nPASO " + paso + ": Mover elemento de Cola A a Pila");
+            System.out.println("Elemento movido: " + elemento);
+            System.out.println("Cola A restante: " + copiaColaA);
+            System.out.println("Pila de inversion: " + pilaInversion);
+            paso++;
+        }
+        
+        // PASO 3: Mover de Pila a Cola B (mantiene el orden invertido)
+        System.out.println("\n--- FASE 2: Pila → Cola B (Orden invertido) ---");
+        while (!pilaInversion.isEmpty()) {
+            int elemento = pilaInversion.pop();
+            
+            System.out.println("\nPASO " + paso + ": Mover elemento de Pila a Cola B");
+            System.out.println("Elemento movido: " + elemento);
+            System.out.println("Pila de inversion: " + pilaInversion);
+            System.out.println("Cola B: [..., " + elemento + "]");
+            paso++;
+        }
+        
+        System.out.println("\nPASO " + paso + ": Proceso completado");
+        System.out.println(" Todos los elementos movidos en ORDEN INVERTIDO");
+        System.out.println("Orden original: " + colaA);
+        System.out.println("Orden invertido: " + getOrdenInvertido(colaA));
+    }
+    
+    // Método para mover elementos de Cola A a Cola B INVIRTIENDO el orden
+    public static void moverColaAInvirtiendoOrden(Queue<Integer> colaA, Queue<Integer> colaB) {
+        if (colaA.isEmpty()) {
+            System.out.println("\n La Cola A esta vacia. No hay elementos para mover.");
+            return;
+        }
+        
+        System.out.println("\n=== PROCESO DE MOVIMIENTO COLA A → COLA B (INVIRTIENDO ORDEN) ===");
+        
+        // Mostrar estado inicial
+        System.out.println("Estado inicial:");
+        System.out.println("Cola A: " + colaA);
+        System.out.println("Cola B: " + colaB);
+        System.out.println("Orden original: " + colaA);
+        
+        // Usar una pila intermedia para invertir el orden
+        Stack<Integer> pilaInversion = new Stack<>();
+        
+        System.out.println("\n--- FASE 1: Transferir de Cola A a Pila ---");
+        System.out.println("(Esta fase INVIERTE el orden)");
+        
+        int contador = 1;
+        // Mover todos los elementos de Cola A a la Pila
+        while (!colaA.isEmpty()) {
+            int elemento = colaA.poll();
+            pilaInversion.push(elemento);
+            
+            System.out.println("\nPaso " + contador + " - Fase 1:");
+            System.out.println("Sacar de Cola A: " + elemento);
+            System.out.println("Cola A actual: " + colaA);
+            System.out.println("Pila de inversion: " + pilaInversion);
+            System.out.println("↑ Elemento apilado ↑");
+            
+            contador++;
+        }
+        
+        System.out.println("\n--- FASE 2: Transferir de Pila a Cola B ---");
+        System.out.println("(Esta fase mantiene el orden invertido)");
+        
+        // Mover todos los elementos de la Pila a Cola B
+        while (!pilaInversion.isEmpty()) {
+            int elemento = pilaInversion.pop();
+            colaB.add(elemento);
+            
+            System.out.println("\nPaso " + contador + " - Fase 2:");
+            System.out.println("Desapilar de Pila: " + elemento);
+            System.out.println("Pila de inversion: " + pilaInversion);
+            System.out.println("Cola B actual: " + colaB);
+            System.out.println("→ Elemento encolado en B →");
+            
+            contador++;
+        }
+        
+        System.out.println("\n PROCESO COMPLETADO");
+        System.out.println(" Cola A quedo vacia: " + colaA.isEmpty());
+        System.out.println(" Cola B contiene los elementos en ORDEN INVERTIDO");
+        System.out.println(" Total de elementos movidos: " + (contador - 1)/2);
+        System.out.println("Orden original era: " + getOrdenOriginalDesdeInvertido(colaB));
+        System.out.println("Orden actual en Cola B: " + colaB);
+    }
+    
+    // Método auxiliar para mostrar el orden invertido (sin modificar las colas)
+    private static String getOrdenInvertido(Queue<Integer> cola) {
+        Stack<Integer> pilaTemp = new Stack<>();
+        Queue<Integer> copia = new LinkedList<>(cola);
+        
+        while (!copia.isEmpty()) {
+            pilaTemp.push(copia.poll());
+        }
+        
+        StringBuilder resultado = new StringBuilder("[");
+        while (!pilaTemp.isEmpty()) {
+            resultado.append(pilaTemp.pop());
+            if (!pilaTemp.isEmpty()) {
+                resultado.append(", ");
+            }
+        }
+        resultado.append("]");
+        
+        return resultado.toString();
+    }
+    
+    // Método auxiliar para mostrar el orden original desde el invertido
+    private static String getOrdenOriginalDesdeInvertido(Queue<Integer> colaInvertida) {
+        Stack<Integer> pilaTemp = new Stack<>();
+        Queue<Integer> copia = new LinkedList<>(colaInvertida);
+        
+        while (!copia.isEmpty()) {
+            pilaTemp.push(copia.poll());
+        }
+        
+        StringBuilder resultado = new StringBuilder("[");
+        while (!pilaTemp.isEmpty()) {
+            resultado.append(pilaTemp.pop());
+            if (!pilaTemp.isEmpty()) {
+                resultado.append(", ");
+            }
+        }
+        resultado.append("]");
+        
+        return resultado.toString();
+    }
+    
+    // Método para mostrar el estado actual de ambas colas
+    public static void mostrarEstadoColas(Queue<Integer> colaA, Queue<Integer> colaB) {
+        System.out.println("\n=== ESTADO ACTUAL DE LAS COLAS ===");
+        System.out.println("Cola A: " + colaA + " (Tamano: " + colaA.size() + ")");
+        System.out.println("Cola B: " + colaB + " (Tamano: " + colaB.size() + ")");
+        
+        if (!colaA.isEmpty()) {
+            System.out.println("Orden original en A: " + colaA);
+            System.out.println("Orden invertido seria: " + getOrdenInvertido(colaA));
+        }
+        
+        if (!colaB.isEmpty()) {
+            System.out.println("Orden actual en B: " + colaB);
+            System.out.println("Orden original era: " + getOrdenOriginalDesdeInvertido(colaB));
+        }
+        
+        // Representación visual
+        System.out.println("\nRepresentacion visual:");
+        System.out.println("COLA A → " + colaA + " → VACÍA");
+        System.out.println("COLA B → " + colaB + " → VACÍA");
+    }
+}
